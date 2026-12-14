@@ -253,7 +253,7 @@ function updateWorldMap(){
   mapMarker.style.left=THREE.MathUtils.clamp(px,1,99)+'%';
   mapMarker.style.top=THREE.MathUtils.clamp(pz,1,99)+'%';
 }
-mapButton?.addEventListener('click',()=>toggleWorldMap());
+mapButton?.addEventListener('click',()=>toggleWorldMap());\ndocument.querySelector('#map-close')?.addEventListener('click',()=>toggleWorldMap(false));
 document.addEventListener('keydown',e=>{if(e.code==='KeyM'&&started)toggleWorldMap();if(e.code==='Escape')toggleWorldMap(false);});
 \nstartButton.addEventListener('click',startGame);
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;});
