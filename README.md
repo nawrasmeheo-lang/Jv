@@ -9,3 +9,7 @@ and shared resources. Married survivors can develop a shared shelter. Progress i
 
 This is a fictional, consent-based game mechanic. NPCs can decline commitment; a declined proposal
 must be respected.
+
+## Open-world map
+
+The first-person survival world now spans multiple connected districts: an abandoned city, pine forest, hospital, military checkpoint, and farmland. Open the live field map with **M** or the **WORLD MAP** HUD control; the player marker follows your position as you explore. Movement boundaries and environment props extend across the expanded region.
