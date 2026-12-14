@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import './style.css';
+import { initMarriageSystem } from './marriage.js';
 
 const app = document.querySelector('#app');
 const startScreen = document.querySelector('#start-screen');
@@ -185,3 +186,6 @@ function animate(){
   renderer.render(scene,camera);
 }
 animate();
+
+// Persistent survivor relationship, engagement, marriage and household system.
+initMarriageSystem({ app, hud, showMessage });
