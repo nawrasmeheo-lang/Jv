@@ -40,6 +40,36 @@ const groundMat = mat(0x55594e);
 const roadMat = mat(0x343936);
 const concrete = [mat(0x77786d), mat(0x666a62), mat(0x858477), mat(0x555c57)];
 const dark = mat(0x252b28);
+
+// First-person viewmodel: visible hands, sleeves and a detailed survival rifle.
+scene.add(camera);
+const weaponRig = new THREE.Group();
+camera.add(weaponRig);
+weaponRig.position.set(.39, -.34, -.72);
+const sleeveMat = mat(0x343d35), gloveMat = mat(0x9a8065), gunMat = mat(0x252b28,.58), metalMat = mat(0x59615a,.42);
+function weaponPart(w,h,d,material,x,y,z,rx=0,ry=0,rz=0){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  m.position.set(x,y,z); m.rotation.set(rx,ry,rz); m.castShadow=false; weaponRig.add(m); return m;
+}
+function viewArm(x,y,z,rz){
+  const arm = new THREE.Mesh(new THREE.CapsuleGeometry(.075,.34,4,8),sleeveMat);
+  arm.position.set(x,y,z); arm.rotation.z=rz; weaponRig.add(arm);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(.085,10,8),gloveMat);
+  hand.position.set(x*.78,y+.12,z-.09); weaponRig.add(hand);
+}
+viewArm(-.18,-.12,.02,-.35);
+viewArm(.13,-.23,-.02,.18);
+weaponPart(.16,.15,.48,gunMat,0,-.015,-.08);
+weaponPart(.12,.12,.24,gunMat,0,-.02,.22);
+weaponPart(.055,.055,.52,metalMat,0,.015,-.47);
+weaponPart(.075,.07,.19,gunMat,0,.015,-.79);
+weaponPart(.07,.17,.1,gunMat,0,-.15,-.03);
+weaponPart(.055,.18,.12,gunMat,0,-.14,-.31);
+weaponPart(.09,.045,.12,metalMat,0,.105,-.19);
+weaponPart(.035,.075,.035,metalMat,0,.16,-.19);
+const muzzleFlash = new THREE.Mesh(new THREE.SphereGeometry(.075,8,8),new THREE.MeshBasicMaterial({color:0xffc66b}));
+muzzleFlash.position.set(0,.015,-1.02); muzzleFlash.visible=false; weaponRig.add(muzzleFlash);
+let weaponRecoil=0, weaponReload=0, weaponSway=0;
 const world = new THREE.Group();
 scene.add(world);
 
@@ -116,7 +146,7 @@ const raycaster=new THREE.Raycaster();
 function shoot(){
   if(!started||shootCooldown>0)return;
   if(player.ammo<=0){showMessage('OUT OF AMMO — RELOAD WITH R');return;}
-  player.ammo--;ammoLabel.textContent=player.ammo;shootCooldown=.32;
+  player.ammo--;ammoLabel.textContent=player.ammo;shootCooldown=.32;weaponRecoil=.11;muzzleFlash.visible=true;setTimeout(()=>muzzleFlash.visible=false,55);
   raycaster.setFromCamera(new THREE.Vector2(0,0),camera);
   const targets=[];zombies.forEach(z=>z.group.traverse(o=>{if(o.isMesh)targets.push(o)}));
   const hit=raycaster.intersectObjects(targets,false)[0];
@@ -125,7 +155,7 @@ function shoot(){
     if(zombie){zombie.hp--;if(zombie.hp<=0){scene.remove(zombie.group);zombies.splice(zombies.indexOf(zombie),1);showMessage('INFECTED ELIMINATED');}}
   }
 }
-function reload(){if(player.ammo<12){player.ammo=12;ammoLabel.textContent=12;showMessage('RELOADED');}}
+function reload(){if(player.ammo<12&&weaponReload<=0){weaponReload=1.05;showMessage('RELOADING');}}
 function showMessage(text){message.textContent=text;message.style.opacity=1;clearTimeout(showMessage.timer);showMessage.timer=setTimeout(()=>message.style.opacity=0,1500);}
 
 function updatePlayer(dt){
@@ -137,7 +167,7 @@ function updatePlayer(dt){
   if(keys.KeyD||keys.ArrowRight)move.add(right);
   if(keys.KeyA||keys.ArrowLeft)move.sub(right);
   move.x+=mobileMove.x;move.z+=mobileMove.y;
-  if(move.lengthSq()>0){move.normalize();const sprint=keys.ShiftLeft||mobileSprint?1.65:1;camera.position.addScaledVector(move,player.speed*sprint*dt);}
+  if(move.lengthSq()>0){move.normalize();const sprint=keys.ShiftLeft||mobileSprint?1.65:1;camera.position.addScaledVector(move,player.speed*sprint*dt);weaponSway+=dt*(sprint>1?13:9);} 
   camera.position.x=THREE.MathUtils.clamp(camera.position.x,-9,9);
   camera.position.z=THREE.MathUtils.clamp(camera.position.z,-72,65);
   camera.position.y=1.7;
