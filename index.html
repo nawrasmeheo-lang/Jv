@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101411" />
+    <meta name="description" content="Last Day: Zombie Survival — a 3D survival prototype." />
+    <title>LAST DAY — Zombie Survival</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="start-screen" class="overlay">
+        <div class="panel">
+          <p class="eyebrow">SURVIVAL PROTOCOL // 001</p>
+          <h1>LAST <span>DAY</span></h1>
+          <p class="subtitle">THE CITY IS LOST. YOU ARE NOT.</p>
+          <p class="intro">Explore the abandoned district, keep moving, and survive the infected.</p>
+          <button id="start-button">ENTER THE CITY</button>
+          <p class="hint">WASD to move · Mouse to look · Click to fire · Shift to sprint</p>
+        </div>
+      </div>
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="status"><span class="dot"></span> LIVE SIGNAL <strong id="status-text">DAY 01</strong></div>
+          <div class="stats"><span>AMMO <b id="ammo">12</b></span><span>WAVE <b id="wave">01</b></span></div>
+        </div>
+        <div class="crosshair"><i></i><b></b></div>
+        <div class="bottom-left">
+          <div class="health-label">VITAL SIGNS <b id="health-value">100%</b></div>
+          <div class="health-track"><div id="health-bar"></div></div>
+          <div class="objective">OBJECTIVE <span>Survive the infected</span></div>
+        </div>
+        <div id="message" class="message">Stay alert. They're close.</div>
+      </div>
+      <div id="mobile-controls" class="hidden">
+        <div id="joystick" class="joystick"><div id="stick" class="stick"></div></div>
+        <button id="mobile-fire" class="fire-button">FIRE</button>
+        <button id="mobile-sprint" class="sprint-button">RUN</button>
+      </div>
+      <div id="damage-flash"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
