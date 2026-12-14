@@ -172,6 +172,13 @@ function updatePlayer(dt){
   camera.position.z=THREE.MathUtils.clamp(camera.position.z,-72,65);
   camera.position.y=1.7;
   camera.rotation.order='YXZ';camera.rotation.y=player.yaw;camera.rotation.x=player.pitch;
+  const moving=move.lengthSq()>0;
+  const bob=moving?Math.sin(weaponSway)*.012:0;
+  weaponRecoil=Math.max(0,weaponRecoil-dt*.42);
+  weaponRig.position.set(.39+(moving?Math.cos(weaponSway*.5)*.009:0),-.34+bob,-.72+weaponRecoil);
+  weaponRig.rotation.x=weaponReload>0?Math.sin((1.05-weaponReload)*Math.PI/1.05)*.42-weaponRecoil*.3:-weaponRecoil*.55;
+  weaponRig.rotation.z=weaponReload>0?-.16:0;
+  if(weaponReload>0){weaponReload=Math.max(0,weaponReload-dt);if(weaponReload===0){player.ammo=12;ammoLabel.textContent=12;showMessage('RELOADED');}}
 }
 let mobileSprint=false;
 function updateZombies(dt){
